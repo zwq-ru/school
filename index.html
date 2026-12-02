@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Моя школа</title>
+<title>Мир оценок</title>
 <link rel="icon" type="image/jpeg" href="russia-icon.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -12,13 +12,18 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Golos Text', Arial, sans-serif; background:#f2f4f7; color:#222; }
 
+/* ===== ЛОГОТИП «МИР ОЦЕНОК» ===== */
+.brand { font-weight:800; letter-spacing:1px; color:#1c2733; white-space:nowrap; }
+.brand .b-gray { color:#777; }
+.brand .b-blue { color:#2f6db5; }
+.brand-big { font-size:28px; font-weight:800; letter-spacing:2px; color:#1c2733; margin-bottom:6px; }
+.brand-top { font-size:15px; }
+
 /* ===== ЭКРАНЫ ВХОДА ===== */
 .center-screen { display:none; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
 .center-screen.active { display:flex; }
 .auth-card { background:#fff; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08);
   padding:40px 48px; max-width:420px; width:100%; text-align:center; }
-.login-myschool-logo { margin-bottom:6px; max-width:100%; height:auto; }
-.auth-card h1 { font-size:30px; font-weight:800; letter-spacing:1px; margin-bottom:6px; color:#1c2733; }
 .auth-card .sub { color:#7733cc; font-size:15px; margin-bottom:24px; }
 .auth-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
   padding:13px; border:1px solid #2f6db5; background:#fff; color:#2f6db5; font-family:inherit;
@@ -53,11 +58,11 @@ body { font-family:'Golos Text', Arial, sans-serif; background:#f2f4f7; color:#2
 #screen-app { display:none; }
 #screen-app.active { display:block; }
 
-/* ШАПКА ПРОФИЛЯ: АВАТАРКА ТОЛЬКО ЗДЕСЬ */
-.topbar { background:#fff; padding:10px 16px; position:relative; }
+/* ШАПКА: ЛОГОТИП СПРАВА + ПОЛЬЗОВАТЕЛЬ С АВАТАРКОЙ */
+.topbar { background:#fff; padding:10px 16px; display:flex; align-items:center; gap:14px; }
 .userbox { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; gap:10px;
   color:#2c3e50; font-size:13px; font-weight:500; }
-.userbox .avatar { width:32px; height:32px; border-radius:50%; color:#fff;
+.userbox .avatar { width:32px; height:32px; border-radius:50%; background:#8e44ad; color:#fff;
   display:flex; align-items:center; justify-content:center; font-weight:700; }
 .userbox button { background:transparent; border:1px solid #bdc3c7; color:#2c3e50;
   padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; font-size:12px; }
@@ -215,9 +220,7 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 <!-- ЭКРАН 1: ВЫБОР РОЛИ -->
 <div class="center-screen active" id="screen-welcome">
   <div class="auth-card">
-    <img src="/assets/dist-gosuslugi/myschool_logo.23b5680a.svg" width="191" height="20"
-         alt="Моя школа" class="login-myschool-logo"
-         onerror="this.outerHTML='<h1>МОЯ ШКОЛА</h1>'">
+    <div class="brand brand-big">ᴍиᴘ ᴏцᴇʜᴏᴋ</div>
     <div class="sub">Госуслуги Управление образованием</div>
     <button class="auth-btn" onclick="startLogin('teacher')">Войти как учитель</button>
     <button class="auth-btn primary" onclick="startLogin('student')">Войти как ученик</button>
@@ -228,9 +231,7 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 <!-- ЭКРАН 2: ЛОГИН И ПАРОЛЬ -->
 <div class="center-screen" id="screen-login">
   <div class="auth-card">
-    <img src="/assets/dist-gosuslugi/myschool_logo.23b5680a.svg" width="191" height="20"
-         alt="Моя школа" class="login-myschool-logo"
-         onerror="this.outerHTML='<h1>МОЯ ШКОЛА</h1>'">
+    <div class="brand brand-big">ᴍиᴘ ᴏцᴇʜᴏᴋ</div>
     <div class="sub">Госуслуги Управление образованием</div>
     <div class="role-label" id="roleLabel"></div>
     <div class="auth-error" id="loginError"></div>
@@ -244,6 +245,7 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 <!-- ЭКРАН 3: ХАБ С ОРГАНИЗАЦИЯМИ -->
 <div class="center-screen" id="screen-hub">
   <div class="hub-card">
+    <div class="brand brand-big">ᴍиᴘ ᴏцᴇʜᴏᴋ</div>
     <h2 id="hubHello">Здравствуйте!</h2>
     <div class="hub-fio" id="hubFio"></div>
     <div class="hub-note">Выберите организацию, чтобы продолжить.</div>
@@ -255,9 +257,10 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 
 <!-- ПРИЛОЖЕНИЕ -->
 <div id="screen-app">
-  <!-- ШАПКА ПРОФИЛЯ: АВАТАРКА ЗДЕСЬ -->
+  <!-- ШАПКА: ЛОГОТИП СПРАВА -->
   <div class="topbar">
     <div class="userbox" id="userBox"></div>
+    <div class="brand brand-top" id="brandBox"></div>
   </div>
 
   <nav class="mainnav" id="nav"></nav>
@@ -418,7 +421,6 @@ function firstName(full){
   const parts=(full||'').trim().split(/\s+/);
   return parts.length>1 ? parts[1] : parts[0];
 }
-/* Буква аватарки — первая буква фамилии (у учителя «Токарев», у ученика «Смирнов») */
 function avInitial(full){
   const p=(full||'').trim().split(/\s+/);
   if(p.length>=3) return p[0].charAt(0);
@@ -483,11 +485,17 @@ function buildUI(){
   const nav=document.getElementById('nav');
   const box=document.getElementById('userBox');
   const subbar=document.getElementById('subbar');
-  /* АВАТАРКА — ТОЛЬКО В ШАПКЕ, У ТЕКУЩЕГО ПОЛЬЗОВАТЕЛЯ */
   box.innerHTML='<span class="db-status db-ok" id="dbStatus">База подключена</span>'+
-    '<div class="avatar" style="background:#8e44ad;">'+avInitial(currentUser.name)+'</div>'+
+    '<div class="avatar">'+avInitial(currentUser.name)+'</div>'+
     '<span>'+currentUser.name+'</span>'+
     '<button onclick="logout()">Выйти</button>';
+  /* ЛОГОТИП В ШАПКЕ: ЗАВИСИТ ОТ РОЛИ */
+  const brand=document.getElementById('brandBox');
+  if(brand){
+    brand.innerHTML = isTeacher()
+      ? 'ᴍиᴘ ᴏцᴇʜᴏᴋ | <span class="b-gray">жуᴘʜᴀл</span>'
+      : 'ᴍиᴘ ᴏцᴇʜᴏᴋ | <span class="b-blue">элᴇᴋтᴘᴏʜʜый дʜᴇʙʜиᴋ</span>';
+  }
   const tabs = currentUser.role==='teacher' ? teacherTabs() : studentTabs();
   nav.innerHTML=tabs.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===activeTab?'active':'')+
     '" onclick="openMainTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
@@ -661,7 +669,6 @@ function renderJournal(){
   html+='<th></th></tr></thead><tbody>';
   students().forEach((stu,i)=>{
     const zc = (i%2===1) ? ' class="z"' : '';
-    /* ПОЛНОЕ ИМЯ БЕЗ АВАТАРКИ */
     html+='<tr'+zc+'><td class="num">'+(i+1)+'.</td><td class="name">'+USERS[stu].name+'</td>';
     isos.forEach(isoD=>{
       const g=findGrade(stu,isoD);
