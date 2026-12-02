@@ -12,84 +12,66 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Golos Text', Arial, sans-serif; background:#f2f4f7; color:#222; }
 
-/* ===== ЛОГОТИП «МИР ОЦЕНОК» ===== */
-.brand { font-weight:800; letter-spacing:1px; color:#1c2733; white-space:nowrap; }
-.brand .b-gray { color:#777; }
-.brand .b-blue { color:#2f6db5; }
-.brand-big { font-size:28px; font-weight:800; letter-spacing:2px; color:#1c2733; margin-bottom:6px; }
-.brand-top { font-size:15px; }
+/* ===== ЛОГОТИП «МИР ОЦЕНОК» — НАСТОЯЩИЙ SMALL CAPS ===== */
+.brand { color:#000; white-space:nowrap; }          /* «мир оценок» — чёрный */
+.brand .b-gray { color:#808080; }                    /* «журнал» — серый */
+.brand .b-blue { color:#0066cc; }                    /* «электронный дневник» — синий */
+.brand-big {
+  font-size: 36px;          /* было 26–28px, теперь заметно крупнее */
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.brand-top {
+  font-size: 24px;          /* было 15px, теперь крупнее в шапке */
+  letter-spacing: 0.5px;
+}
+/* ИКОНКА ЛОГОТИПА */
+.brand-icon { display:inline-block; margin-right:6px; vertical-align:middle; }
+.brand-row { display:flex; align-items:center; gap:8px; }
 
-/* ===== ЭКРАНЫ ВХОДА ===== */
 .center-screen { display:none; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
 .center-screen.active { display:flex; }
-.auth-card { background:#fff; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08);
-  padding:40px 48px; max-width:420px; width:100%; text-align:center; }
+.auth-card { background:#fff; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08); padding:40px 48px; max-width:420px; width:100%; text-align:center; }
 .auth-card .sub { color:#7733cc; font-size:15px; margin-bottom:24px; }
-.auth-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
-  padding:13px; border:1px solid #2f6db5; background:#fff; color:#2f6db5; font-family:inherit;
-  font-size:15px; font-weight:600; border-radius:8px; cursor:pointer; margin-bottom:10px; }
+.auth-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:13px; border:1px solid #2f6db5; background:#fff; color:#2f6db5; font-family:inherit; font-size:15px; font-weight:600; border-radius:8px; cursor:pointer; margin-bottom:10px; }
 .auth-btn:hover { background:#eef4fb; }
 .auth-btn.primary { background:#2f6db5; color:#fff; }
 .auth-btn.primary:hover { background:#275c9c; }
 .auth-link { display:inline-block; margin-top:10px; color:#2f6db5; font-size:14px; text-decoration:none; }
-.auth-input { width:100%; padding:12px; margin-bottom:10px; border:1px solid #c8c8c8;
-  border-radius:8px; font-family:inherit; font-size:15px; }
+.auth-input { width:100%; padding:12px; margin-bottom:10px; border:1px solid #c8c8c8; border-radius:8px; font-family:inherit; font-size:15px; }
 .auth-input:focus { outline:none; border-color:#2f6db5; }
-.auth-error { background:#f8e2e2; color:#a01c1c; padding:9px 12px; border-radius:6px;
-  font-size:13px; margin-bottom:10px; display:none; }
+.auth-error { background:#f8e2e2; color:#a01c1c; padding:9px 12px; border-radius:6px; font-size:13px; margin-bottom:10px; display:none; }
 .role-label { font-size:13px; color:#777; margin-bottom:14px; }
 
-/* ===== ХАБ ПОСЛЕ ВХОДА ===== */
-.hub-card { background:#fff; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08);
-  padding:40px 48px; max-width:520px; width:100%; text-align:center; }
+.hub-card { background:#fff; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08); padding:40px 48px; max-width:520px; width:100%; text-align:center; }
 .hub-card h2 { font-size:26px; margin-bottom:8px; }
 .hub-fio { color:#333; font-size:16px; margin-bottom:6px; }
 .hub-note { color:#555; font-size:14px; margin:16px 0 22px; }
-.org-item { display:block; text-align:left; border:1px solid #dcdcdc; border-radius:10px;
-  padding:14px 18px; margin-bottom:10px; cursor:pointer; background:#fff; text-decoration:none; }
+.org-item { display:block; text-align:left; border:1px solid #dcdcdc; border-radius:10px; padding:14px 18px; margin-bottom:10px; cursor:pointer; background:#fff; text-decoration:none; }
 .org-item:hover { border-color:#2f6db5; background:#f6f9fd; }
 .org-item .org-title { font-weight:700; font-size:16px; color:#2c3e50; }
 .org-item .org-school { font-size:12px; color:#777; margin-top:3px; }
 .hub-oid { font-size:12px; color:#aaa; margin-top:16px; line-height:1.5; }
-.hub-out { margin-top:14px; background:none; border:1px solid #c8c8c8; border-radius:6px;
-  padding:6px 14px; font-family:inherit; font-size:13px; cursor:pointer; }
+.hub-out { margin-top:14px; background:none; border:1px solid #c8c8c8; border-radius:6px; padding:6px 14px; font-family:inherit; font-size:13px; cursor:pointer; }
 
-/* ===== ПРИЛОЖЕНИЕ ===== */
 #screen-app { display:none; }
 #screen-app.active { display:block; }
 
-/* ШАПКА: ЛОГОТИП СПРАВА + ПОЛЬЗОВАТЕЛЬ С АВАТАРКОЙ */
 .topbar { background:#fff; padding:10px 16px; display:flex; align-items:center; gap:14px; }
-.userbox { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; gap:10px;
-  color:#2c3e50; font-size:13px; font-weight:500; }
-.userbox .avatar { width:32px; height:32px; border-radius:50%; background:#8e44ad; color:#fff;
-  display:flex; align-items:center; justify-content:center; font-weight:700; }
-.userbox button { background:transparent; border:1px solid #bdc3c7; color:#2c3e50;
-  padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; font-size:12px; }
+.userbox { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; gap:10px; color:#2c3e50; font-size:13px; font-weight:500; }
+.userbox .avatar { width:32px; height:32px; border-radius:50%; background:#8e44ad; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.userbox button { background:transparent; border:1px solid #bdc3c7; color:#2c3e50; padding:5px 12px; border-radius:4px; cursor:pointer; font-family:inherit; font-size:12px; }
 .db-status { font-size:11px; padding:3px 8px; border-radius:10px; }
 .db-ok { background:#2e5c2e; color:#cfe8cf; }
 .db-bad { background:#7a2a2a; color:#ffd9d9; }
 
-/* СТРОКА ГЛАВНЫХ ВКЛАДОК */
 .mainnav { background:#fff; display:flex; justify-content:flex-end; gap:4px; flex-wrap:wrap; padding:0 16px; }
-.mainnav button {
-  background:transparent; border:none; color:#555; font-family:inherit;
-  font-size:14px; font-weight:500; padding:8px 16px; cursor:pointer;
-  border-radius:0; transition:color .15s ease;
-}
+.mainnav button { background:transparent; border:none; color:#555; font-family:inherit; font-size:14px; font-weight:500; padding:8px 16px; cursor:pointer; transition:color .15s ease; }
 .mainnav button:hover { color:#2f6db5; }
 .mainnav button.active { color:#2f6db5; font-weight:600; }
 
-/* ВТОРАЯ СТРОКА */
-.subbar {
-  background:#fff; display:flex; justify-content:center; gap:2px; padding:0 16px 6px;
-  flex-wrap:wrap; border-bottom:1px solid #dcdcdc; margin-bottom:8px;
-}
-.subbar button {
-  background:transparent; border:none; border-bottom:2px solid transparent; color:#555;
-  font-family:inherit; font-size:14px; font-weight:500; padding:5px 16px 3px; cursor:pointer;
-  border-radius:0; transition:color .15s ease, border-color .15s ease;
-}
+.subbar { background:#fff; display:flex; justify-content:center; gap:2px; padding:0 16px 6px; flex-wrap:wrap; border-bottom:1px solid #dcdcdc; margin-bottom:8px; }
+.subbar button { background:transparent; border:none; border-bottom:2px solid transparent; color:#555; font-family:inherit; font-size:14px; font-weight:500; padding:5px 16px 3px; cursor:pointer; }
 .subbar button:hover { color:#2f6db5; }
 .subbar button.on { color:#2f6db5; font-weight:600; border-bottom:2px solid #c9c9c9; }
 
@@ -100,18 +82,15 @@ h2 { font-size:19px; margin:14px 0 10px; }
 .lesson-name { font-size:36px; font-weight:800; margin:16px 0 14px; letter-spacing:-.5px; color:#1c2733; }
 
 .subj-btns { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; justify-content:flex-end; }
-.subj-btns button { background:#2f6db5; color:#fff; border:1px solid #2a5f9e; border-radius:4px;
-  padding:7px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.subj-btns button { background:#2f6db5; color:#fff; border:1px solid #2a5f9e; border-radius:4px; padding:7px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 .subj-btns button.on { background:#1f4f8f; box-shadow:inset 0 2px 4px rgba(0,0,0,.25); }
 
 .weeknav { display:flex; align-items:center; gap:6px; margin:8px 0; flex-wrap:wrap; }
-.weeknav button { background:#fff; border:1px solid #c8c8c8; border-radius:4px; padding:5px 10px;
-  cursor:pointer; font-family:inherit; font-size:13px; }
+.weeknav button { background:#fff; border:1px solid #c8c8c8; border-radius:4px; padding:5px 10px; cursor:pointer; font-family:inherit; font-size:13px; }
 .weeknav .wk-label { font-weight:700; padding:0 8px; }
 .tablewrap { overflow-x:auto; }
 table.jgrid { border-collapse:collapse; background:#fff; }
-.jgrid th, .jgrid td { border:1px solid #c9c9c9; width:32px; min-width:32px; max-width:32px;
-  height:32px; padding:0; text-align:center; vertical-align:middle; font-size:12px; }
+.jgrid th, .jgrid td { border:1px solid #c9c9c9; width:32px; min-width:32px; max-width:32px; height:32px; padding:0; text-align:center; vertical-align:middle; font-size:12px; }
 .jgrid th.name-h, .jgrid td.name { width:170px; min-width:170px; max-width:170px; }
 .jgrid thead tr.week-row th { background:#f4f4f4; font-weight:600; font-size:11px; }
 .jgrid thead tr.week-row th.today { background:#fdf3c8; }
@@ -122,41 +101,28 @@ table.jgrid { border-collapse:collapse; background:#fff; }
 .jgrid th.name-h { text-align:left; padding-left:8px; background:#f4f4f4; }
 .jgrid th.avg-h { background:#2f6db5; color:#fff; }
 .jgrid td.num { color:#777; }
-.jgrid td.name { text-align:left; padding-left:8px; font-weight:600; white-space:nowrap;
-  overflow:hidden; text-overflow:ellipsis; background:#fff; }
+.jgrid td.name { text-align:left; padding-left:8px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:#fff; }
 .jgrid td.name.hl, .jgrid td.num.hl { background:#d6ecd2; }
 .jgrid td.mark { background:#fff; cursor:pointer; font-weight:400; color:#000; }
 .jgrid td.mark:hover { outline:2px solid #137333; outline-offset:-2px; }
 .jgrid td.mark.hl, .jgrid td.mark.has-v.hl { background:#d6ecd2; }
 .jgrid td.avg-val { background:#fff; color:#000; font-weight:400; border-left:2px solid #2f6db5; }
 .jgrid td.avg-val.hl { background:#d6ecd2; }
-
-/* ЗЕБРА */
 .jgrid tbody tr.z td { background:#f4f5f7; }
 .jgrid tbody tr.z td.mark.has-v { background:#f4f5f7; }
-.jgrid tbody tr.z td.mark.hl,
-.jgrid tbody tr.z td.mark.has-v.hl { background:#d6ecd2; }
-.jgrid tbody tr.z td.name.hl,
-.jgrid tbody tr.z td.num.hl,
-.jgrid tbody tr.z td.avg-val.hl { background:#d6ecd2; }
-
-/* ПОДСВЕТКА ПРИ НАВЕДЕНИИ: ФИОЛЕТОВАЯ */
-.jgrid td.hov,
-.jgrid thead tr.week-row th.hov,
-.jgrid thead tr.type-row th.hov { background:#e6d8f7; }
+.jgrid tbody tr.z td.mark.hl, .jgrid tbody tr.z td.mark.has-v.hl { background:#d6ecd2; }
+.jgrid tbody tr.z td.name.hl, .jgrid tbody tr.z td.num.hl, .jgrid tbody tr.z td.avg-val.hl { background:#d6ecd2; }
+.jgrid td.hov, .jgrid thead tr.week-row th.hov, .jgrid thead tr.type-row th.hov { background:#e6d8f7; }
 .jgrid tbody tr.z td.hov { background:#e6d8f7; }
 .jgrid td.mark.has-v.hov { background:#e6d8f7; }
-
 .jgrid .mv { font-weight:400; font-size:12px; line-height:1.1; margin-top:1px; }
 .jgrid .mt { font-size:8px; font-weight:600; color:#137333; line-height:1.1; }
-.jgrid .cell-input { width:100%; height:100%; border:none; background:transparent; text-align:center;
-  font-family:inherit; font-size:12px; font-weight:400; color:#000; outline:none; padding:0; }
+.jgrid .cell-input { width:100%; height:100%; border:none; background:transparent; text-align:center; font-family:inherit; font-size:12px; font-weight:400; color:#000; outline:none; padding:0; }
 .jgrid .cell-input:focus { background:#e4f3e1; box-shadow:inset 0 0 0 2px #137333; }
 .jgrid select { width:100%; height:100%; border:2px solid #137333; font-family:inherit; font-size:10px; }
 .journal-meta { font-size:12px; color:#777; margin-top:8px; }
 
-#cellMenu { display:none; position:fixed; z-index:1000; background:#fff; border:1px solid #c8c8c8;
-  border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.15); overflow:hidden; min-width:180px; }
+#cellMenu { display:none; position:fixed; z-index:1000; background:#fff; border:1px solid #c8c8c8; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.15); overflow:hidden; min-width:180px; }
 #cellMenu .cmi { padding:8px 14px; font-size:13px; cursor:pointer; color:#2c3e50; }
 #cellMenu .cmi:hover { background:#f0f2f5; color:#2f6db5; }
 #cellMenu .cmi.danger { color:#a01c1c; }
@@ -165,52 +131,41 @@ table.jgrid { border-collapse:collapse; background:#fff; }
 .card { background:#fff; border:1px solid #dcdcdc; border-radius:8px; padding:16px; margin-bottom:10px; }
 .empty { text-align:center; color:#999; padding:36px 16px; font-size:14px; }
 
-/* ===== Д/З УЧИТЕЛЯ: ДАТЫ + СТРОКИ (КОМПАКТНО) ===== */
 table.hw-long { border-collapse:collapse; background:#fff; }
-.hw-long th { background:#f4f4f4; font-weight:600; font-size:12px; padding:5px 10px;
-  border:1px solid #c9c9c9; text-align:center; }
+.hw-long th { background:#f4f4f4; font-weight:600; font-size:12px; padding:5px 10px; border:1px solid #c9c9c9; text-align:center; }
 .hw-long td { border:1px solid #dcdcdc; vertical-align:middle; }
-.hw-long td.datecell { width:78px; min-width:78px; max-width:78px; text-align:center;
-  background:#fafafa; padding:4px 3px; }
+.hw-long td.datecell { width:78px; min-width:78px; max-width:78px; text-align:center; background:#fafafa; padding:4px 3px; }
 .hw-datebox { display:inline-block; min-width:48px; padding:3px 3px; border-radius:5px; line-height:1.15; }
-.hw-datebox .day-name { display:block; font-size:9px; color:#777; text-transform:uppercase;
-  letter-spacing:1px; font-weight:600; }
+.hw-datebox .day-name { display:block; font-size:9px; color:#777; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
 .hw-datebox .day-num { display:block; font-size:15px; font-weight:700; color:#2c3e50; margin-top:1px; }
 .hw-datebox.today { background:#eef4fb; }
 .hw-datebox.today .day-num, .hw-datebox.today .day-name { color:#2f6db5; }
 .hw-long td.inputcell { padding:0; }
-.hw-long td.inputcell input { width:100%; min-width:340px; border:none; padding:7px 10px;
-  font-family:inherit; font-size:13px; outline:none; background:transparent; }
+.hw-long td.inputcell input { width:100%; min-width:340px; border:none; padding:7px 10px; font-family:inherit; font-size:13px; outline:none; background:transparent; }
 .hw-long td.inputcell input:focus { background:#f9fbfd; box-shadow:inset 0 0 0 2px #2f6db5; }
 .hw-long td.inputcell input.saved { background:#f2f9f0; box-shadow:inset 0 0 0 2px #2e7d32; }
 
-.blue-btn2 { background:#2f6db5; color:#fff; border:1px solid #2a5f9e; cursor:pointer;
-  font-weight:600; padding:8px 12px; border-radius:4px; font-family:inherit; }
+.blue-btn2 { background:#2f6db5; color:#fff; border:1px solid #2a5f9e; cursor:pointer; font-weight:600; padding:8px 12px; border-radius:4px; font-family:inherit; }
 .blue-btn2:disabled { opacity:.6; cursor:default; }
 
 table.pgrid { width:100%; border-collapse:collapse; border:1px solid #c9c9c9; }
 .pgrid th, .pgrid td { border:1px solid #dcdcdc; padding:7px 9px; font-size:13px; text-align:center; }
 .pgrid th { background:#f4f4f4; font-weight:600; }
 .pgrid td.name { text-align:left; font-weight:600; white-space:nowrap; }
-.sched-editor textarea { width:100%; min-height:56px; padding:8px 10px; border:1px solid #c8c8c8;
-  border-radius:4px; font-family:inherit; font-size:14px; margin-top:4px; }
+.sched-editor textarea { width:100%; min-height:56px; padding:8px 10px; border:1px solid #c8c8c8; border-radius:4px; font-family:inherit; font-size:14px; margin-top:4px; }
 table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc; margin-bottom:10px; }
 .schedule td, .schedule th { padding:9px 12px; border-bottom:1px solid #ececec; font-size:14px; text-align:left; }
 .schedule th { background:#f4f4f4; font-weight:600; }
 .schedule .day { color:#2f6db5; font-weight:700; }
-.date-pill { display:inline-block; margin:14px 0 6px; padding:4px 14px; background:#f0f0f0;
-  border:1px solid #ddd; border-radius:14px; font-size:13px; color:#555; }
+.date-pill { display:inline-block; margin:14px 0 6px; padding:4px 14px; background:#f0f0f0; border:1px solid #ddd; border-radius:14px; font-size:13px; color:#555; }
 .day-card { border:1px solid #dcdcdc; border-radius:8px; overflow:hidden; background:#fff; }
 .grade-row { display:flex; align-items:center; padding:12px 16px; gap:14px; }
 .grade-row + .grade-row { border-top:1px solid #eee; }
-.grade-box { min-width:36px; height:36px; border-radius:6px; display:flex; align-items:center;
-  justify-content:center; font-weight:700; font-size:16px; position:relative; flex-shrink:0; padding:0 6px; }
+.grade-box { min-width:36px; height:36px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; position:relative; flex-shrink:0; padding:0 6px; }
 .g5 { background:#e2f0e2; color:#1e6b1e; } .g4 { background:#e2ecf8; color:#1f4f8f; }
 .g3 { background:#faf0d8; color:#8a6400; } .g2, .g1 { background:#f8e2e2; color:#a01c1c; }
 .gn { background:#eceff1; color:#546e7a; }
-.weight-badge { position:absolute; bottom:-6px; right:-6px; background:#2f6db5; color:#fff;
-  font-size:10px; min-width:16px; height:16px; border-radius:8px; display:flex; align-items:center;
-  justify-content:center; font-weight:600; border:2px solid #fff; }
+.weight-badge { position:absolute; bottom:-6px; right:-6px; background:#2f6db5; color:#fff; font-size:10px; min-width:16px; height:16px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:600; border:2px solid #fff; }
 .grade-info { flex-grow:1; } .subj { font-weight:700; font-size:14px; }
 .wtype { font-size:12px; color:#777; margin-top:2px; }
 </style>
@@ -220,7 +175,7 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 <!-- ЭКРАН 1: ВЫБОР РОЛИ -->
 <div class="center-screen active" id="screen-welcome">
   <div class="auth-card">
-    <div class="brand brand-big">ᴍиᴘ ᴏцᴇʜᴏᴋ</div>
+    <div class="brand brand-big">Мир оценок</div>
     <div class="sub">Госуслуги Управление образованием</div>
     <button class="auth-btn" onclick="startLogin('teacher')">Войти как учитель</button>
     <button class="auth-btn primary" onclick="startLogin('student')">Войти как ученик</button>
@@ -231,7 +186,7 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 <!-- ЭКРАН 2: ЛОГИН И ПАРОЛЬ -->
 <div class="center-screen" id="screen-login">
   <div class="auth-card">
-    <div class="brand brand-big">ᴍиᴘ ᴏцᴇʜᴏᴋ</div>
+    <div class="brand brand-big">Мир оценок</div>
     <div class="sub">Госуслуги Управление образованием</div>
     <div class="role-label" id="roleLabel"></div>
     <div class="auth-error" id="loginError"></div>
@@ -242,10 +197,10 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
   </div>
 </div>
 
-<!-- ЭКРАН 3: ХАБ С ОРГАНИЗАЦИЯМИ -->
+<!-- ЭКРАН 3: ХАБ -->
 <div class="center-screen" id="screen-hub">
   <div class="hub-card">
-    <div class="brand brand-big">ᴍиᴘ ᴏцᴇʜᴏᴋ</div>
+    <div class="brand brand-big">Мир оценок</div>
     <h2 id="hubHello">Здравствуйте!</h2>
     <div class="hub-fio" id="hubFio"></div>
     <div class="hub-note">Выберите организацию, чтобы продолжить.</div>
@@ -257,10 +212,9 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
 
 <!-- ПРИЛОЖЕНИЕ -->
 <div id="screen-app">
-  <!-- ШАПКА: ЛОГОТИП СПРАВА -->
   <div class="topbar">
+    <div class="brand brand-top brand-row" id="brandBox"></div>
     <div class="userbox" id="userBox"></div>
-    <div class="brand brand-top" id="brandBox"></div>
   </div>
 
   <nav class="mainnav" id="nav"></nav>
@@ -322,9 +276,7 @@ table.schedule { width:100%; border-collapse:collapse; border:1px solid #dcdcdc;
     <div class="screen" id="screen-chats"><h2>Чаты</h2><div class="empty">Раздел в разработке</div></div>
     <div class="screen" id="screen-abj"><h2>АРМ Класс</h2><div class="empty">Раздел в разработке</div></div>
     <div class="screen" id="screen-help"><h2>Помощь</h2><div class="empty">Раздел в разработке</div></div>
-
     <div class="screen" id="screen-online"><h2>Онлайн-уроки</h2><div class="empty">Раздел в разработке</div></div>
-
     <div class="screen" id="screen-diary"><h2>Оценки</h2><div id="diaryList"></div></div>
     <div class="screen" id="screen-profile"><h2>Профиль</h2><div class="card" id="profileCard"></div></div>
   </main>
@@ -357,22 +309,14 @@ const SCHOOL_NAME = 'МБОУ СОШ "Школа №34 имени А. С. Пуш
 const SUBJECTS = ['Математика','Русский язык','Литер. чтение','Окруж. мир','Англ. яз.','Труд (технология)','ИЗО','Музыка','Физкультура','Разговоры о важном'];
 const TYPES_LIST = ['Ответ на уроке','Контрольная работа','Самостоятельная работа','Тест','Проект','Домашняя работа','Диктант'];
 const TYPE_ABBR = {'Ответ на уроке':'У','Контрольная работа':'КР','Самостоятельная работа':'СР','Тест':'Т','Проект':'ПР','Домашняя работа':'Д/З','Диктант':'Д'};
-
-const TYPE_WEIGHT = {
-  'Ответ на уроке':1,
-  'Домашняя работа':1,
-  'Тест':2,
-  'Самостоятельная работа':3,
-  'Контрольная работа':3,
-  'Диктант':2,
-  'Проект':2
-};
+const TYPE_WEIGHT = {'Ответ на уроке':1,'Домашняя работа':1,'Тест':2,'Самостоятельная работа':3,'Контрольная работа':3,'Диктант':2,'Проект':2};
 
 const STUDENT_NAMES = [
   'Антон Смирнов','Анна Козлова','Алексей Волков','Анастасия Морозова','Андрей Лебедев',
   'Борис Соколов','Виктория Панова','Владислав Ершов','Дарья Зайцева','Денис Крылов',
   'Екатерина Фомина','Егор Тарасов','Жанна Белова','Иван Гусев','Ксения Орлова',
-  'Лев Шилов','Мария Рябова','Никита Дроздов','Ольга Никитина','Павел Клюев'
+  'Лев Шилов','Мария Рябова','Никита Дроздов','Ольга Никитина','Павел Клюев',
+  'Даниил Носов'
 ];
 const USERS = { teacher: { pass:'teacher', role:'teacher', name:'Токарев Антон Сергеевич', klass:'Учитель' } };
 STUDENT_NAMES.forEach(function(n,i){
@@ -401,9 +345,7 @@ function showScreen(id){
 }
 function showWelcome(){ showScreen('screen-welcome'); }
 function startLogin(role){
-  document.getElementById('roleLabel').textContent = role==='teacher'
-    ? 'Вход для учителя'
-    : 'Вход для ученика';
+  document.getElementById('roleLabel').textContent = role==='teacher' ? 'Вход для учителя' : 'Вход для ученика';
   document.getElementById('loginError').style.display='none';
   showScreen('screen-login');
   document.getElementById('loginUser').focus();
@@ -416,7 +358,6 @@ function logout(){
   document.getElementById('loginPass').value='';
   showScreen('screen-welcome');
 }
-
 function firstName(full){
   const parts=(full||'').trim().split(/\s+/);
   return parts.length>1 ? parts[1] : parts[0];
@@ -463,23 +404,11 @@ function enterApp(){
   buildUI();
 }
 
-// ===== ВКЛАДКИ =====
 function teacherTabs(){
-  return [
-    ['journal','Журнал'],
-    ['chats','Чаты'],
-    ['abj','АРМ Класс'],
-    ['schedule','Расписание'],
-    ['help','Помощь']
-  ];
+  return [['journal','Журнал'],['chats','Чаты'],['abj','АРМ Класс'],['schedule','Расписание'],['help','Помощь']];
 }
 function studentTabs(){
-  return [
-    ['diary','Дневник'],
-    ['schedule','Расписание'],
-    ['homework','Задания'],
-    ['profile','Профиль']
-  ];
+  return [['diary','Дневник'],['schedule','Расписание'],['homework','Задания'],['profile','Профиль']];
 }
 function buildUI(){
   const nav=document.getElementById('nav');
@@ -489,7 +418,6 @@ function buildUI(){
     '<div class="avatar">'+avInitial(currentUser.name)+'</div>'+
     '<span>'+currentUser.name+'</span>'+
     '<button onclick="logout()">Выйти</button>';
-  /* ЛОГОТИП В ШАПКЕ: ЗАВИСИТ ОТ РОЛИ */
   const brand=document.getElementById('brandBox');
   if(brand){
     brand.innerHTML = isTeacher()
@@ -511,20 +439,16 @@ function openMainTab(id){
   document.getElementById('subbar').style.display = (isTeacher() && id==='journal') ? 'flex' : 'none';
   showCurrent();
 }
-
 function setSub(id){
   curSub=id;
   document.querySelectorAll('#subbar button').forEach(b=>{
     b.classList.toggle('on', b.dataset.sub===id);
   });
   if(id==='todayhw'){ actionTodayHW(); }
-  else {
-    document.getElementById('todayHwBox').innerHTML='';
-  }
+  else { document.getElementById('todayHwBox').innerHTML=''; }
   showCurrent();
 }
 function subAction(id){ setSub(id); }
-
 function showCurrent(){
   document.querySelectorAll('main .screen').forEach(s=>s.classList.remove('active'));
   let target='screen-'+activeTab;
@@ -568,7 +492,6 @@ function hwOf(subj, isoD){ const k=safeKey(subj); return (HW[k]&&HW[k][isoD])||'
 function findGrade(student, isoD){
   return GRADES.find(x=>x.student===student&&x.subject===curSubject&&x.date===isoD);
 }
-
 function renderSubjBtns(id){
   const box=document.getElementById(id); if(!box) return;
   box.innerHTML=SUBJECTS.map(s=>'<button class="'+(s===curSubject?'on':'')+
@@ -594,11 +517,9 @@ function actionTodayHW(){
       :'<div style="color:#777;font-size:13px;margin-top:8px;">На сегодня заданий нет</div>')+'</div>';
 }
 
-// ===== ЖУРНАЛ =====
 function weekShift(d){ if(!weekStart) weekStart=monday(new Date());
   weekStart.setDate(weekStart.getDate()+d); renderJournal(); renderHomework(); }
 function weekGoToday(){ weekStart=monday(new Date()); renderJournal(); renderHomework(); }
-
 function clearHl(){ document.querySelectorAll('.jgrid .hl').forEach(e=>e.classList.remove('hl')); }
 function highlightCross(cell){
   clearHl();
@@ -610,7 +531,6 @@ function highlightCross(cell){
     if(Array.prototype.indexOf.call(th.parentElement.children, th)===idx) th.classList.add('hl');
   });
 }
-
 function clearHover(){ document.querySelectorAll('.jgrid .hov').forEach(e=>e.classList.remove('hov')); }
 function highlightHover(cell){
   clearHover();
@@ -636,7 +556,6 @@ function setupHover(){
   });
   t.addEventListener('mouseleave', clearHover);
 }
-
 function moveCell(student, isoD, dx, dy){
   const isos=weekDays().map(iso);
   const stuList=students();
@@ -649,14 +568,12 @@ function moveCell(student, isoD, dx, dy){
   const cell=document.getElementById('c_'+nextStu+'_'+isos[ci]);
   if(cell) editCell(nextStu, isos[ci], null);
 }
-
 function renderJournal(){
   if(!isTeacher()) return;
   renderSubjBtns('subjBtns');
   const ln=document.getElementById('lessonName'); if(ln) ln.textContent=curSubject;
   const days=weekDays(), isos=days.map(iso), todayIso=iso(new Date());
   document.getElementById('wkLabel').textContent=isoToLabel(isos[0])+' — '+isoToLabel(isos[4])+' '+new Date(isos[4]).getFullYear();
-
   let html='<table class="jgrid">';
   html+='<thead><tr class="week-row"><th class="num-h">№</th><th class="name-h">Ученик</th>';
   days.forEach(d=>{ html+='<th class="'+(iso(d)===todayIso?'today':'')+'">'+WDN[d.getDay()]+'<br>'+d.getDate()+'</th>'; });
@@ -693,7 +610,6 @@ function renderJournal(){
   document.getElementById('journalTable').innerHTML=html;
   setupHover();
 }
-
 function openTypePicker(isoD, evt){
   if(evt) evt.stopPropagation();
   const cells=document.querySelectorAll('.jgrid thead tr.type-row th.tcell');
@@ -711,7 +627,6 @@ function saveType(isoD, val){
   if(val) typesRef.child(safeKey(curSubject)).child(isoD).set(val);
   else typesRef.child(safeKey(curSubject)).child(isoD).remove();
 }
-
 function editCell(student, isoD, gradeId){
   closeCellMenu();
   highlightCross(document.getElementById('c_'+student+'_'+isoD));
@@ -736,21 +651,15 @@ function editCell(student, isoD, gradeId){
       if(m){
         const w = m.manual ? m.weight : (TYPE_WEIGHT[t]||1);
         const dup=findGrade(student,isoD);
-        if(dup){
-          gradesRef.child(dup.id).update({ value:m.value, weight:w, typeWork:t });
-        } else {
-          gradesRef.push({ student:student, subject:curSubject, value:m.value, weight:w, typeWork:t, date:isoD });
-        }
+        if(dup){ gradesRef.child(dup.id).update({ value:m.value, weight:w, typeWork:t }); }
+        else { gradesRef.push({ student:student, subject:curSubject, value:m.value, weight:w, typeWork:t, date:isoD }); }
       } else if(v===''){
         const dup=gradeId?GRADES.find(g=>g.id===gradeId):findGrade(student,isoD);
         if(dup) gradesRef.child(dup.id).remove();
       }
     }
-    if(dx!==undefined){
-      moveCell(student, isoD, dx, dy);
-    } else {
-      renderJournal();
-    }
+    if(dx!==undefined){ moveCell(student, isoD, dx, dy); }
+    else { renderJournal(); }
   }
   input.addEventListener('keydown', e=>{
     if(e.key==='Enter'){ commit(true); }
@@ -761,19 +670,14 @@ function editCell(student, isoD, gradeId){
     else if(e.key==='ArrowDown'){ e.preventDefault(); commit(true, 0, 1); }
     else if(e.key==='ArrowUp'){ e.preventDefault(); commit(true, 0, -1); }
   });
-  input.addEventListener('blur', ()=>{
-    if(!moved) commit(true);
-  });
+  input.addEventListener('blur', ()=>{ if(!moved) commit(true); });
 }
-
-/* ===== МЕНЮ ПО ПРАВОМУ КЛИКУ ===== */
 function closeCellMenu(){
   const m=document.getElementById('cellMenu');
   if(m) m.style.display='none';
 }
 document.addEventListener('click', closeCellMenu);
 window.addEventListener('scroll', closeCellMenu, true);
-
 function openCellMenu(e, student, isoD, gradeId){
   e.preventDefault(); e.stopPropagation();
   const m=document.getElementById('cellMenu');
@@ -798,11 +702,8 @@ function menuSet(student, isoD, mark){
   closeCellMenu();
   const t=typeOf(curSubject,isoD)||'Ответ на уроке';
   const dup=findGrade(student,isoD);
-  if(dup){
-    gradesRef.child(dup.id).update({ value:mark, weight:1, typeWork:t });
-  } else {
-    gradesRef.push({ student:student, subject:curSubject, value:mark, weight:1, typeWork:t, date:isoD });
-  }
+  if(dup){ gradesRef.child(dup.id).update({ value:mark, weight:1, typeWork:t }); }
+  else { gradesRef.push({ student:student, subject:curSubject, value:mark, weight:1, typeWork:t, date:isoD }); }
 }
 function menuWeight(id){
   closeCellMenu();
@@ -893,7 +794,7 @@ function saveAllHW(){
       if(btn){ btn.disabled=false; }
       if(info){
         hwInfoHold=true;
-        info.textContent='Сохранено ✓ — '+curSubject;
+        info.textContent='Сохранено — '+curSubject;
         info.style.color='#2e7d32';
         setTimeout(function(){
           hwInfoHold=false;
